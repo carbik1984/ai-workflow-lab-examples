@@ -163,4 +163,4 @@ every new email in the test inbox is sent to the AI – when you're done testing
 
 ---
 
-Next: **#5** – errors, retries and logs. And our mini project is complete.
+Next: **[#5 – Error handling](../05-error-handling/)** – Retry On Fail, an error workflow, urgent alerts, and retrying failed runs. Our mini project is complete.

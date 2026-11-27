@@ -13,6 +13,7 @@ Build real AI automations, step by step – n8n, AI and RAG.
 | 2 | Webhook to Google Sheets: Save Orders Automatically | [02-webhook-google-sheets](02-webhook-google-sheets/) · [Video](https://youtu.be/mzVNK8-E-mU) |
 | 3 | HTTP Request & Expressions: Call a Free API, Clean Data | [03-expressions-http-request](03-expressions-http-request/) · [Video](https://youtu.be/8RzOocJUJ9g) |
 | 4 | AI Sorts Customer Emails: Claude + Structured Output | [04-ai-sort-emails](04-ai-sort-emails/) · [Video](https://youtu.be/DdVqJ7SmrNY) |
+| 5 | Error Handling: Error Workflow + Retry Failed Runs | [05-error-handling](05-error-handling/) · Video: 16 Dec 2026 |
 
 All episodes in order: [n8n Course playlist](https://www.youtube.com/playlist?list=PLLOtTJw9vXIQ)
 
