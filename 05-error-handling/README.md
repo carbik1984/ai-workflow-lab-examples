@@ -1,6 +1,6 @@
 # n8n Course #5 – Error Handling: Retry On Fail, Error Workflow, Retry Failed Runs
 
-Video: _coming on 16 Dec 2026_
+Video: https://youtu.be/9WLWa9TOT7A
 
 The email sorter from [#4](../04-ai-sort-emails/) gets ready for real use:
 
