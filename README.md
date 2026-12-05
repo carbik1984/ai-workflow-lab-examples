@@ -21,6 +21,8 @@ All episodes in order: [n8n Course playlist](https://www.youtube.com/playlist?li
 
 | # | Video | Files |
 |---|---|---|
-| 1 | pgvector + Ollama Embeddings: Local Semantic Search | [06-rag-pgvector-embeddings](06-rag-pgvector-embeddings/) |
+| 1 | pgvector + Ollama Embeddings: Local Semantic Search | [06-rag-pgvector-embeddings](06-rag-pgvector-embeddings/) · [Video](https://youtu.be/sqWWY5mFlP8) |
+
+All RAG episodes in order: [RAG from Scratch playlist](https://www.youtube.com/playlist?list=PLNhdO-KZoj54)
 
 More episodes coming soon.

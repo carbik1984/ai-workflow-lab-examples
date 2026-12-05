@@ -1,6 +1,6 @@
 # RAG from Scratch #1 – Local Semantic Search with pgvector + Ollama Embeddings
 
-Video: <VIDEO_LINK>
+Video: https://youtu.be/sqWWY5mFlP8 (premieres Wed 23 Dec 2026, 17:00 CET)
 
 "My puppy refuses meals" finds "If your dog stops eating…" – **no word in common**, found by meaning.
 This is step 1 of RAG (find the right parts of your documents), built by hand: Postgres + pgvector,
