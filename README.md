@@ -17,4 +17,10 @@ Build real AI automations, step by step – n8n, AI and RAG.
 
 All episodes in order: [n8n Course playlist](https://www.youtube.com/playlist?list=PLLOtTJw9vXIQ)
 
+## RAG from Scratch
+
+| # | Video | Files |
+|---|---|---|
+| 1 | pgvector + Ollama Embeddings: Local Semantic Search | [06-rag-pgvector-embeddings](06-rag-pgvector-embeddings/) |
+
 More episodes coming soon.

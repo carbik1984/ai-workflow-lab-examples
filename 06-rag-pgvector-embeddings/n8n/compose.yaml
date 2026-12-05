@@ -1,0 +1,57 @@
+# RAG from Scratch #1 – the compose file from n8n Course #1 + three new services.
+# Start: put this file and .env into one folder, then: docker compose up -d
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.45.6
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Europe/Prague
+      - TZ=Europe/Prague
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  # Postgres with the pgvector extension (vectors + "distance" search in SQL)
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg18-trixie   # fixed version, not "latest"
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"                    # only from this computer
+    environment:
+      - POSTGRES_USER=rag
+      - POSTGRES_DB=rag
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}   # from the .env file next to this file
+    volumes:
+      - pg_data:/var/lib/postgresql              # data survives when the container is deleted
+
+  # Ollama runs AI models on your computer – here only for embeddings
+  ollama:
+    image: ollama/ollama:0.40.19
+    restart: unless-stopped
+    ports:
+      # Windows port : port inside Docker.
+      # 11435, because Ollama for Windows already uses 11434. No Ollama on Windows? 11434:11434 works too.
+      - "127.0.0.1:11435:11434"
+    volumes:
+      - ollama_data:/root/.ollama                # downloaded models (download once)
+
+  # PHP that runs rag/demo.php
+  php:
+    build: ./php                                 # our own image from php/Dockerfile
+    restart: unless-stopped
+    environment:
+      - DB_PASSWORD=${POSTGRES_PASSWORD}         # the same password, PHP reads it with getenv()
+    volumes:
+      # ".." = one folder up (from n8n/ to the main folder), there "rag".
+      # It is shared, not copied: save demo.php in Windows and PHP sees it at once as /app/demo.php.
+      - ../rag:/app
+    command: php -S 0.0.0.0:8000 -t /app         # keeps the container running
+    depends_on:
+      - postgres
+      - ollama
+
+volumes:
+  n8n_data:
+  pg_data:
+  ollama_data:
